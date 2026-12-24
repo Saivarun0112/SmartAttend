@@ -23,3 +23,11 @@ urllib3
 certifi
 charset-normalizer
 idna
+tqdm
+scipy
+scikit-learn
+scikit-image
+prettytable
+matplotlib
+easydict
+albumentations
