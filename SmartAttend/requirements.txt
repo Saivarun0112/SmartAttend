@@ -1,4 +1,3 @@
---no-deps
 Flask
 gunicorn
 opencv-python-headless
