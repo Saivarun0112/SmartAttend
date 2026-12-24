@@ -16,3 +16,4 @@ insightface
 onnxruntime
 onnx
 protobuf
+ml_dtypes
