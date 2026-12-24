@@ -14,3 +14,4 @@ MarkupSafe
 Werkzeug
 insightface
 onnxruntime
+onnx
