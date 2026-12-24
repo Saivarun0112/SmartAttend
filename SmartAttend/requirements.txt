@@ -32,3 +32,4 @@ matplotlib
 easydict
 albumentations
 lazy_loader
+packaging
