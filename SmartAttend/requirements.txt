@@ -19,3 +19,7 @@ protobuf
 ml_dtypes
 requests
 ml_dtypes
+urllib3
+certifi
+charset-normalizer
+idna
