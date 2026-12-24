@@ -17,3 +17,5 @@ onnxruntime
 onnx
 protobuf
 ml_dtypes
+requests
+ml_dtypes
