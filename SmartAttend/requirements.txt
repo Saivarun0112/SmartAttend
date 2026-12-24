@@ -33,3 +33,5 @@ easydict
 albumentations
 lazy_loader
 packaging
+APScheduler
+tzlocal
