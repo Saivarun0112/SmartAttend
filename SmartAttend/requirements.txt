@@ -31,3 +31,4 @@ prettytable
 matplotlib
 easydict
 albumentations
+lazy_loader
