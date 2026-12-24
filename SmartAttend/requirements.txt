@@ -1,6 +1,15 @@
+--no-deps
 Flask
 gunicorn
 opencv-python-headless
 numpy
 dlib-bin
 face-recognition
+face-recognition-models
+Pillow
+blinker
+click
+itsdangerous
+Jinja2
+MarkupSafe
+Werkzeug
