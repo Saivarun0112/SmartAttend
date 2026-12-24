@@ -15,3 +15,4 @@ Werkzeug
 insightface
 onnxruntime
 onnx
+protobuf
