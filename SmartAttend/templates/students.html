@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students - SmartAttend</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>SmartAttend</h1>
+    <p>Registered Students</p>
+</header>
+
+<main class="container">
+
+    <div class="card">
+
+        <h2>Student List</h2>
+
+        <h3>Total Enrolled Students: {{ students|length }}</h3>
+
+        {% if students %}
+
+        <table border="1" cellpadding="10" cellspacing="0"
+               width="100%">
+
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Enrollment Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ student[0] }}</td>
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}</td>
+
+                <td>
+                    <form action="{{ url_for('delete_student_route', student_id=student[0]) }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No students enrolled yet.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/enrollment">Enroll Another Student</a>
+
+        <br><br>
+
+        <a href="/">Back to Dashboard</a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

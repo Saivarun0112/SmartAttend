@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance History - SmartAttend</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>SmartAttend</h1>
+    <p>Attendance History Management</p>
+</header>
+
+<main class="container">
+
+    <div class="card">
+
+        <h2>Attendance History</h2>
+
+        <h3>Total Attendance Records: {{ records|length }}</h3>
+
+        {% if records %}
+
+        <form action="{{ url_for('delete_all_attendance_route') }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete ALL attendance history?');">
+
+            <button type="submit">
+                Delete All History
+            </button>
+
+        </form>
+
+        <br>
+
+        <table border="1" cellpadding="10" cellspacing="0"
+               width="100%">
+
+            <tr>
+                <th>Session ID</th>
+                <th>Section</th>
+                <th>Date</th>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Recognized Time (Seconds)</th>
+                <th>Attendance %</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for record in records %}
+
+            <tr>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
+                <td>{{ record[3] }}</td>
+                <td>{{ record[6] }}</td>
+                <td>{{ record[7] }}</td>
+                <td>{{ "%.2f"|format(record[8]) }}</td>
+                <td>{{ "%.2f"|format(record[9]) }}%</td>
+                <td>{{ record[10] }}</td>
+
+                <td>
+
+                    <form action="{{ url_for('delete_attendance_record_route', record_id=record[0]) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this attendance record?');">
+
+                        <button type="submit">
+                            Delete Record
+                        </button>
+
+                    </form>
+
+                    <br>
+
+                    <form action="{{ url_for('delete_class_attendance_route', session_id=record[1]) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete ALL attendance records for this class?');">
+
+                        <button type="submit">
+                            Delete Class History
+                        </button>
+
+                    </form>
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No attendance history available yet.</p>
+
+        {% endif %}
+
+        <br>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="/" class="btn">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

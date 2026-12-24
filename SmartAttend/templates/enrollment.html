@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment - SmartAttend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>SmartAttend</h1>
+        <p>Student Enrollment</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Enroll a Student</h2>
+            <p>Enter student details to begin face enrollment.</p>
+
+            <form action="/enroll" method="POST">
+
+    <label>Student ID</label>
+    <input type="text" name="student_id"
+           placeholder="Example: STD001" required>
+
+    <label>Student Name</label>
+    <input type="text" name="student_name"
+           placeholder="Enter student name" required>
+
+    <label>Class / Section</label>
+    <input type="text" name="section"
+           placeholder="Example: CSE-A" required>
+
+    <button type="submit">Start Face Enrollment</button>
+
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('students') }}" class="btn">
+            View Enrolled Students
+        </a>
+        
+    </div>
+
+
+</form>
+        </div>
+
+        <a href="/">← Back to Dashboard</a>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>SmartAttend</h2>
+        <p>AI-Powered Classroom Attendance System</p>
+    </header>
+
+    <main class="dashboard">
+
+        <h1>Welcome to SmartAttend</h1>
+        <p class="subtitle">
+            Intelligent Face Recognition-Based Attendance Management
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>01</h2>
+                <h3>Student Enrollment</h3>
+                <p>Register students and capture their face data.</p>
+
+                <button onclick="window.location.href='{{ url_for('enrollment') }}'">
+                    Enroll Students
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>02</h2>
+                <h3>Class Scheduling</h3>
+                <p>Schedule classes and automate camera operation.</p>
+
+                <button onclick="window.location.href='{{ url_for('schedule') }}'">
+                    Schedule Class
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>03</h2>
+                <h3>Attendance Records</h3>
+                <p>View present, absent and attendance percentages.</p>
+
+                <button onclick="window.location.href='{{ url_for('attendance_records') }}'">
+                    View Attendance
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        SmartAttend © 2026 | AI-Based Attendance Management
+    </footer>
+
+</body>
+</html>
